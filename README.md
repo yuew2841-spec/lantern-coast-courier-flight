@@ -1,65 +1,31 @@
 # Lantern Coast Courier
 
-A small mail-plane flight game for the desktop browser. You fly the evening
-mail out of Lantern Field, thread a chain of lit harbour rings over a dusk
-coast — sea, lighthouse, village, ridge turbines — and bring the aeroplane
-home to runway 36, rolling to a stop with fuel and hull to spare.
+[![make.fun · best-flight-game-20261219-1200](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/yuew2841-spec/lantern-coast-courier-flight/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/yuew2841-spec/lantern-coast-courier-flight/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+
+A dusk mail-run flight game built for the [make.fun "Make the best flight game" bounty](https://make.fun/bounty/best-flight-game-20261219-1200).
+
+Pilot a small mail plane over a lantern-lit coast: take off from Lantern Field,
+thread a chain of glowing harbour rings, then come back and land on runway 36.
+Three sorties — Evening Mail, Storm Mail (narrow rings, crosswind, low fuel) and
+Night Lanterns — with stalls, gusts, fuel and hull damage turning each flight
+into decisions.
 
 ## Play
 
-Serve the `game/` folder with any static file server and open `index.html`,
-for example:
+Serve the `game/` folder with any static HTTP server and open `index.html`
+in a desktop browser. No network requests, no build step.
 
-```sh
-cd game && python3 -m http.server 8080
-# then open http://localhost:8080
-```
-
-No build step, no network requests, no libraries: the 3D world is a software
-renderer on a 2D canvas, and every sound is synthesised with WebAudio.
-
-## Sorties
-
-- **Evening Mail** — six rings in the last of the light, a full tank, light wind.
-- **Storm Mail** — nine tighter rings, a crosswind off the sea, a short tank.
-- **Night Lanterns** — eight rings by lantern light; trust the strip lights
-  and the PAPI (two red, two white means you are on the slope).
-
-Score comes from rings (dead centre pays most), your landing grade (S–D),
-fuel and hull remaining, and beating par time. Run the tank dry and you glide;
-meet the ground too hard, ditch in the sea, or stop in a field and the sortie
-is over.
-
-## Controls
-
-| Input | Action |
-| --- | --- |
-| W / S or ↑ / ↓ | pitch (climb / descend) |
-| A / D or ← / → | bank and turn |
-| Shift / Ctrl, + / −, mouse wheel | throttle |
-| Drag mouse | steer (pitch and bank) |
-| Space | flaps |
-| B | brake |
-| C | chase / cockpit view |
-| P or H | pause and help |
-| M | sound on/off |
-| R | restart sortie |
-| 1 / 2 / 3, Enter, click | choose and start a sortie |
+- W/S pitch, A/D roll, Shift/Ctrl throttle
+- Space flaps, B brakes, C chase/cockpit camera, P pause, M mute, R restart
+- Mouse: drag to steer, wheel for throttle, click to pick a sortie
 
 ## Layout
 
-- `game/index.html` — the page; loads `game/src/main.js`
-- `game/src/terrain.js` — the coast height field and scenery placement
-- `game/src/physics.js` — flight model, stall, wind, touchdown judgement
-- `game/src/missions.js` — sorties, ring geometry, scoring, win/lose
-- `game/src/render3d.js` — software 3D: sky, terrain, sea, runway, rings, props
-- `game/src/aircraft.js` — the mail plane and the cockpit frame
-- `game/src/hud.js` — instruments, chart, warnings, title and debrief screens
-- `game/src/audio.js` — synthesised engine and effects
-- `game/src/input.js` — keyboard and mouse
-- `main.ts` — hand-in program: copies `game/` and `screenshots/` to the
-  output directory and writes `dossier.json` (see `vendor/makefun-game.ts`)
-- `screenshots/` — real renders of the game (`?shot=cover` etc. in the URL
-  parks the aeroplane in the composed scene each shot was taken from)
+- `game/` — the static game (hand-written Canvas 3D, WebAudio synth sound)
+- `screenshots/` — real renders of the game
+- `main.ts` — hand-in program that writes `game/`, `screenshots/` and `dossier.json`
+- `vendor/makefun-game.ts` — the kit's dossier library, unchanged
 
-MIT licensed; see `LICENSE`.
+MIT licensed.
